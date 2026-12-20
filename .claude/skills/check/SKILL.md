@@ -9,7 +9,7 @@ description: プロジェクトの全品質チェック(lint / format / markdown
 
 1. `bun run check` を実行する(lint → format:check → lint:md → typecheck → test → build の順で全チェックが走る)
 2. 失敗したステップがあれば、以下の対応で修正して再実行する
-   - `lint` 失敗: oxlint の指摘を修正。ルール自体が不適切な場合のみ `.oxlintrc.json` を調整
+   - `lint` 失敗: `bun lint` の指摘を修正。ルール自体が不適切な場合のみ `bunfig.toml` を調整
    - `format:check` 失敗: `bun run format` を実行して整形をコミットに含める
    - `lint:md` 失敗: markdownlint の指摘どおり Markdown を修正
    - `typecheck` 失敗: 型エラーを修正(`any` での回避は禁止)

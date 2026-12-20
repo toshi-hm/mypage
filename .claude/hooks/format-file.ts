@@ -7,8 +7,7 @@ const input = (await new Response(Bun.stdin.stream()).json().catch(() => null)) 
 const filePath = input?.tool_input?.file_path;
 
 if (typeof filePath === "string" && /\.(astro|ts|tsx|js|jsx|mjs|cjs|json|css|md)$/.test(filePath)) {
-  const formatter = filePath.endsWith(".astro") ? ["bunx", "prettier"] : ["bunx", "oxfmt"];
-  Bun.spawnSync([...formatter, filePath], {
+  Bun.spawnSync(["bun", "fmt", "--no-script", filePath], {
     cwd: import.meta.dir + "/../..",
     stdout: "ignore",
     stderr: "ignore",

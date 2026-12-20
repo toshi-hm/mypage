@@ -5,8 +5,8 @@
       "Bash(bun install:*)",
       "Bash(bun run:*)",
       "Bash(bun test:*)",
-      "Bash(bunx oxfmt:*)",
-      "Bash(bunx oxlint:*)",
+      "Bash(bun lint:*)",
+      "Bash(bun fmt:*)",
       "Bash(bunx markdownlint-cli2:*)",
       "Bash(bunx astro:*)"
     ]

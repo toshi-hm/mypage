@@ -19,9 +19,9 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
-      - name: oxlint
+      - name: bun lint
         run: bun run lint
-      - name: oxfmt (check)
+      - name: bun fmt (check)
         run: bun run format:check
       - name: markdownlint
         run: bun run lint:md
