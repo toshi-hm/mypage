@@ -18,19 +18,19 @@
 
 ## 2. 技術選定
 
-| 領域                   | 採用技術                                       | バージョン                        | 選定理由                                                                                 |
-| ---------------------- | ---------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
-| フレームワーク         | Astro                                          | 7.x                               | コンテンツ中心サイトに最適。ゼロJSデフォルトで高速。静的出力で Cloudflare にそのまま載る |
-| 言語                   | TypeScript                                     | 6.x                               | 型安全。`strict` 前提                                                                    |
-| ランタイム / PM        | Bun                                            | 1.5+                              | 高速なインストール・スクリプト実行・組み込みの lint/fmt。Node.js は使わない              |
-| UI islands             | React                                          | 19.x                              | インタラクティブ部品(テーマ切替等)に限定して使用。Storybook 公式サポートがあるため採用   |
-| Lint                   | `bun lint` + Stylelint                         | Bun 1.5+ / 17.x                   | JS/TS(および `.astro` 内のスクリプト)と Astro 内 CSS を分担して検査                      |
-| Format                 | `bun fmt` + Prettier (`prettier-plugin-astro`) | Bun 1.5+ / 3.x                    | JS/TS/CSS/MD 等はネイティブ、`.astro` は `bun fmt` から Prettier へ委譲して整形          |
-| Markdown lint          | markdownlint-cli2                              | 0.x                               | `bun lint` が対象としない Markdown を補完                                                |
-| Typecheck              | astro check + tsc                              | -                                 | `.astro` 含むプロジェクト全体の型検査                                                    |
-| 単体テスト             | Vitest                                         | 4.x                               | Vite ネイティブ。Astro の `getViteConfig()` で統合                                       |
-| コンポーネントカタログ | Storybook                                      | 10.x (`@storybook/react-vite`)    | React islands のカタログ・ドキュメント化                                                 |
-| デプロイ先             | Cloudflare Workers (static assets)             | `toshi-page.mayabase.workers.dev` | `wrangler` で `dist/` を配信。Pages ではなく Workers の静的アセット配信を採用            |
+| 領域                   | 採用技術                                       | バージョン                        | 選定理由                                                                                                                                                                     |
+| ---------------------- | ---------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| フレームワーク         | Astro                                          | 7.x                               | コンテンツ中心サイトに最適。ゼロJSデフォルトで高速。静的出力で Cloudflare にそのまま載る                                                                                     |
+| 言語                   | TypeScript                                     | 6.x                               | 型安全。`strict` 前提                                                                                                                                                        |
+| ランタイム / PM        | Bun                                            | 1.5+                              | 高速なインストール・スクリプト実行・組み込みの lint/fmt。Node.js は使わない                                                                                                  |
+| UI islands             | React                                          | 19.x                              | インタラクティブ部品(テーマ切替等)に限定して使用。Storybook 公式サポートがあるため採用                                                                                       |
+| Lint                   | `bun lint` + Stylelint                         | Bun 1.5+ / 17.x                   | Bun 1.5.0 で `bun lint` が正式に入りツールを Bun に寄せた(oxlint から移行)。`.astro` 内 `<style>` の CSS 検査は非対応のため Stylelint を残して併用                           |
+| Format                 | `bun fmt` + Prettier (`prettier-plugin-astro`) | Bun 1.5+ / 3.x                    | Bun 1.5.0 で `bun fmt` が正式に入りツールを Bun に寄せた(oxfmt から移行)。`.astro` はネイティブ非対応のため `prettier-plugin-astro` 経由で Prettier へ委譲する形で残して併用 |
+| Markdown lint          | markdownlint-cli2                              | 0.x                               | `bun lint` は markdownlint ルール群に非対応のため継続利用                                                                                                                    |
+| Typecheck              | astro check + tsc                              | -                                 | `.astro` 含むプロジェクト全体の型検査                                                                                                                                        |
+| 単体テスト             | Vitest                                         | 4.x                               | Vite ネイティブ。Astro の `getViteConfig()` で統合                                                                                                                           |
+| コンポーネントカタログ | Storybook                                      | 10.x (`@storybook/react-vite`)    | React islands のカタログ・ドキュメント化                                                                                                                                     |
+| デプロイ先             | Cloudflare Workers (static assets)             | `toshi-page.mayabase.workers.dev` | `wrangler` で `dist/` を配信。Pages ではなく Workers の静的アセット配信を採用                                                                                                |
 
 ### 設計判断の記録 (ADR 要約)
 
@@ -42,12 +42,18 @@
    そのため Storybook 公式サポートのある React (`@storybook/react-vite`) を採用し、
    インタラクティブなコンポーネントを React island として実装・カタログ化する。
    `.astro` コンポーネントのカタログ化は行わず、Vitest の Container API でテストする。
-3. **ファイル種別ごとに linter / formatter を分担**
-   `bun lint` / `bun fmt` は JS/TS/CSS/MD 系(`.astro` の整形は `bun fmt` が Prettier +
-   `prettier-plugin-astro` へ自動委譲)、Stylelint + `postcss-html` は `.astro` 内の `<style>`、
-   Markdown の lint は markdownlint-cli2 が担当する。
+3. **ファイル種別ごとに linter / formatter を分担**(ADR 5 で置き換え済み)
+   当初は oxlint / oxfmt が JS/TS 系、Prettier + `prettier-plugin-astro` が `.astro`、
+   Stylelint + `postcss-html` が `.astro` 内の `<style>`、markdownlint-cli2 が Markdown を担当する構成を採用した。
 4. **ランタイムは Bun に統一**
    ローカル・CI ともに `bun` / `bunx` を使用。lockfile は `bun.lock`(テキスト形式)。
+5. **oxlint / oxfmt から `bun lint` / `bun fmt` へ移行(ADR 3 の更新)**
+   Bun 1.5.0 で `bun lint` と `bun fmt` が正式に入ったため、`oxlint` と `oxfmt` を廃止してツールを Bun に寄せた(設定は `bunfig.toml` に集約)。
+   `bun lint` は JS/TS/JSX/TSX と `.astro` のフロントマター・`<script>` を検査し、`bun fmt` は JS/TS/JSX/TSX/JSON/CSS/MD などをネイティブ整形する。
+   扱えない領域に限り旧ツールを最小限残した:
+   - `prettier` + `prettier-plugin-astro`(`.prettierrc.json`): `bun fmt` が `.astro` のネイティブ整形に非対応のため、`bun fmt` からインストール済み Prettier へ自動委譲する用途で残した
+   - `stylelint` + `postcss-html`(`.stylelintrc.json`): `bun lint` が `.astro` 内 `<style>` の CSS 検査に非対応のため残した
+   - `markdownlint-cli2`(`.markdownlint-cli2.jsonc`): `bun lint` が markdownlint のルール群に非対応のため残した
 
 ## 3. アーキテクチャ
 
@@ -68,7 +74,7 @@
 
 - ページ・レイアウトは `.astro`。JS を出荷しない
 - インタラクションが必要な箇所だけ React island(`client:*` ディレクティブ)で hydrate
-- スタイルは Astro のスコープ付き `<style>` + `src/styles/global.css`(CSS カスタムプロパティでテーマ管理)。Astro内CSSはPrettierで整形し、Stylelintで検査する
+- スタイルは Astro のスコープ付き `<style>` + `src/styles/global.css`(CSS カスタムプロパティでテーマ管理)。Astro 内 CSS は `bun fmt`(`prettier-plugin-astro` 経由で Prettier へ委譲)で整形し、Stylelint で検査する
 
 ## 4. ディレクトリ構成
 
