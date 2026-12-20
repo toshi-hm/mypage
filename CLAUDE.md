@@ -16,7 +16,7 @@ Hama Toshiya の個人ホームページ。Astro 7(静的出力)+ React islands 
 | `bun run test:coverage`           | カバレッジ付きテスト(閾値割れで fail。CI と同条件)            |
 | `bun run test:e2e`                | Playwright E2E + axe(要 `bun run build`)                      |
 | `bun run typecheck`               | `astro check` + `tsc --noEmit`                                |
-| `bun run lint` / `bun run format` | oxlint / oxfmt                                                |
+| `bun run lint` / `bun run format` | `bun lint` / `bun fmt`                                        |
 | `bun run lint:md`                 | markdownlint-cli2                                             |
 | `bun run lighthouse`              | Lighthouse CI(要 `bun run build`。CI と同じ閾値で検証)        |
 | `bun run storybook`               | Storybook (<http://localhost:6006>)                           |

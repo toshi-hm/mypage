@@ -9,7 +9,7 @@ Hama Toshiya の個人ホームページ。Astro 7(静的出力)+ React islands 
 
 ## 必要環境
 
-- [Bun](https://bun.sh/) 1.x(アプリの実行・依存管理)
+- [Bun](https://bun.sh/) 1.5+(アプリの実行・依存管理・`bun lint` / `bun fmt`)
 - Node.js 22(カバレッジ計測時のVitest実行に使用)
 
 ## セットアップ
@@ -33,14 +33,14 @@ bun run check      # lint / format / markdown / typecheck / test / build を一�
 
 個別実行:
 
-| コマンド                                  | 内容              |
-| ----------------------------------------- | ----------------- |
-| `bun run lint`                            | oxlint            |
-| `bun run lint:styles`                     | Stylelint         |
-| `bun run format` / `bun run format:check` | oxfmt + Prettier  |
-| `bun run lint:md`                         | markdownlint-cli2 |
-| `bun run typecheck`                       | astro check + tsc |
-| `bun run test`                            | Vitest            |
+| コマンド                                  | 内容                                           |
+| ----------------------------------------- | ---------------------------------------------- |
+| `bun run lint`                            | `bun lint`                                     |
+| `bun run lint:styles`                     | Stylelint                                      |
+| `bun run format` / `bun run format:check` | `bun fmt`(`.astro` は Prettier プラグイン経由) |
+| `bun run lint:md`                         | markdownlint-cli2                              |
+| `bun run typecheck`                       | astro check + tsc                              |
+| `bun run test`                            | Vitest                                         |
 
 ## サイト内検索 (Pagefind)
 

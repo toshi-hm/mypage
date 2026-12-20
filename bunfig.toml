@@ -1,0 +1,15 @@
+[lint]
+flavor = "oxlint"
+ignorePatterns = ["dist/", "storybook-static/", ".astro/", ".wrangler/"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+perf = "warn"
+
+[lint.rules]
+"react/react-in-jsx-scope" = "off"
+
+[fmt]
+printWidth = 100
+ignorePatterns = [".serena/"]

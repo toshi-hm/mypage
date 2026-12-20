@@ -39,7 +39,7 @@
 - `@lhci/cli` を devDependencies に追加し、`lighthouserc.json` で設定
 - `staticDistDir: dist`(LHCI 内蔵の静的サーバーで配信)で、固定ページと全公開記事を計測
 - `bun run lighthouse:prepare` がビルド済みの `dist/articles/**/index.html` を検出し、
-  `lighthouserc.json` の記事 URL を自動同期してから `oxfmt` で整形する。記事の追加・削除時に
+  `lighthouserc.json` の記事 URL を自動同期してから `bun fmt` で整形する。記事の追加・削除時に
   設定ファイルを手動更新する必要はない
 - 各 URL を **3 回計測し median で評価**(共有ランナーの負荷ゆらぎを吸収)
 - **アサーション(これを下回ると CI が fail)**
