@@ -41,3 +41,5 @@
   - `actions/checkout` v4 → **v7** / `actions/upload-artifact` v4 → **v7**
   - `oven-sh/setup-bun` は v2 が現行 major のまま
   - 以後は Dependabot(github-actions エコシステム)が週次で追従
+- **ジョブ内の Node.js**: Action 自体のランタイムとは別に、`.node-version` で最新 LTS を固定し、
+  CI・手動デプロイの `actions/setup-node` で統一する。Bun の利用方針は変更しない。

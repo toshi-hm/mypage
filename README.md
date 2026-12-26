@@ -10,7 +10,7 @@ Hama Toshiya の個人ホームページ。Astro 7(静的出力)+ React islands 
 ## 必要環境
 
 - [Bun](https://bun.sh/) 1.5+(アプリの実行・依存管理・`bun lint` / `bun fmt`)
-- Node.js 22(カバレッジ計測時のVitest実行に使用)
+- Node.js 26.15.1 LTS（CI とローカル CLI・カバレッジ計測に使用。バージョンは `.node-version` を参照）
 
 ## セットアップ
 

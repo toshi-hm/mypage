@@ -7,6 +7,11 @@ export default getViteConfig({
     // React island のテストはファイル先頭の
     // `// @vitest-environment happy-dom` で個別に DOM 環境へ切り替える。
     environment: "node",
+    // Node の組み込み Web Storage が Happy DOM の localStorage を隠さないよう、
+    // 対応する Node ランタイムのテスト worker でのみ無効化する。
+    execArgv: process.allowedNodeEnvironmentFlags.has("--no-experimental-webstorage")
+      ? ["--no-experimental-webstorage"]
+      : [],
     include: ["tests/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
