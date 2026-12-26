@@ -18,6 +18,8 @@ describe("RepositoryBookmark", () => {
     expect(result).toContain("toshi-hm/example");
     expect(result).toContain("リポジトリの説明");
     expect(result).toContain("github.com/toshi-hm/example");
+    expect(result).not.toContain("aria-label=");
+    expect(result).toContain("（外部サイト・新しいタブ）");
     expect(result).toContain('target="_blank"');
     expect(result).toContain('rel="noopener noreferrer"');
   });
