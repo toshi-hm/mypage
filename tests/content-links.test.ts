@@ -42,6 +42,14 @@ describe("content link validation", () => {
     ).toEqual(["#missing"]);
   });
 
+  test("不正なパーセントエスケープを検出し、有効なエスケープを許可する", () => {
+    expect(
+      findBrokenFragments(
+        '<main id="日本語"><a href="#%E6%97%A5%E6%9C%AC%E8%AA%9E">OK</a><a href="#%GG">NG</a></main>',
+      ),
+    ).toEqual(["#%GG"]);
+  });
+
   test("別ページの存在しないフラグメントを検出する", async () => {
     const distDir = await mkdtemp(join(tmpdir(), "mypage-content-links-"));
     try {
@@ -53,12 +61,12 @@ describe("content link validation", () => {
           [
             {
               file: join(distDir, "index.html"),
-              html: '<a href="/about/#profile">OK</a><a href="/about/#missing">NG</a>',
+              html: '<a href="/about/#profile">OK</a><a href="/about/#missing">NG</a><a href="/about/#%GG">NG</a>',
             },
           ],
           distDir,
         ),
-      ).toEqual(["/about/#missing"]);
+      ).toEqual(["/about/#%GG", "/about/#missing"]);
     } finally {
       await rm(distDir, { recursive: true, force: true });
     }

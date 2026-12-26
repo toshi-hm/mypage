@@ -50,11 +50,20 @@ function getFragmentIds(html: string): Set<string> {
   return new Set([...html.matchAll(/\b(?:id|name)=["']([^"']+)["']/g)].map((match) => match[1]));
 }
 
+function matchesFragment(ids: Set<string>, fragment: string): boolean {
+  try {
+    return ids.has(decodeURIComponent(fragment));
+  } catch {
+    // A malformed percent escape is a broken link, not an exception that stops validation.
+    return false;
+  }
+}
+
 export function findBrokenFragments(html: string): string[] {
   const ids = getFragmentIds(html);
   return extractHrefs(html)
     .filter((href) => href.startsWith("#") && href.length > 1)
-    .filter((href) => !ids.has(decodeURIComponent(href.slice(1))))
+    .filter((href) => !matchesFragment(ids, href.slice(1)))
     .toSorted();
 }
 
@@ -125,7 +134,7 @@ export async function findBrokenPageFragments(
       });
       if (!candidate) continue;
       const targetIds = getFragmentIds(await readFile(candidate, "utf8"));
-      if (!targetIds.has(decodeURIComponent(url.hash.slice(1)))) broken.push(href);
+      if (!matchesFragment(targetIds, url.hash.slice(1))) broken.push(href);
     }
   }
   return [...new Set(broken)].toSorted();
