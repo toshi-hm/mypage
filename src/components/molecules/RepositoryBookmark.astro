@@ -14,7 +14,7 @@ const displayUrl = href.replace(/^https?:\/\//, "").replace(/\/$/, "");
   href={href}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="GitHubリポジトリ（外部サイト・新しいタブ）"
+  aria-label={`GitHubリポジトリ ${title} ${description} ${displayUrl}（外部サイト・新しいタブ）`}
 >
   <span class="bookmark-main">
     <span class="bookmark-icon" aria-hidden="true">
