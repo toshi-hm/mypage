@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, test } from "vitest";
 import WorkCard from "../src/components/molecules/WorkCard.astro";
+import { workSchema } from "../src/content.config";
 import { sortWorks } from "../src/utils/works";
 
 const work = (name: string, order: number) => ({ data: { name, order } });
@@ -12,6 +13,16 @@ describe("sortWorks", () => {
 
     expect(sorted.map((e) => e.data.name)).toEqual(["z-app", "a-lib", "b-tool"]);
     expect(entries.map((e) => e.data.name)).toEqual(["b-tool", "z-app", "a-lib"]);
+  });
+});
+
+describe("workSchema", () => {
+  test("詳細ページ URL はサイト内パスのみ許可する", () => {
+    const base = { id: "tool", name: "tool", description: "説明" };
+    expect(workSchema.safeParse({ ...base, detailUrl: "/works/tool/" }).success).toBe(true);
+    expect(workSchema.safeParse({ ...base, detailUrl: "//external" }).success).toBe(false);
+    expect(workSchema.safeParse({ ...base, detailUrl: "///external/" }).success).toBe(false);
+    expect(workSchema.safeParse({ ...base, detailUrl: "https://external" }).success).toBe(false);
   });
 });
 

@@ -17,35 +17,37 @@ const articles = defineCollection({
   schema: articleSchema,
 });
 
+export const workSchema = z.object({
+  id: z.string().regex(SLUG_PATTERN, "id は英数字ケバブケースのみ"),
+  name: z.string().min(1),
+  description: z.string().min(1),
+  detailUrl: z
+    .string()
+    .regex(/^\/(?!\/)[a-z0-9/-]+\/?$/, "サイト内のパスのみ許可")
+    .optional(),
+  // href に直接展開されるため、javascript: 等のスキームを排除し http(s) のみ許可する
+  url: z
+    .string()
+    .url()
+    .refine((u) => /^https?:\/\//i.test(u), "http(s) の URL のみ許可")
+    .optional(),
+  repo: z
+    .string()
+    .url()
+    .refine((u) => /^https?:\/\//i.test(u), "http(s) の URL のみ許可")
+    .optional(),
+  tech: z.array(z.string()).default([]),
+  featured: z.boolean().default(false),
+  showMark: z.boolean().default(true),
+  order: z.number().int().default(0),
+});
+
 const works = defineCollection({
   // CMS(file collection)が {"works": [...]} 形式で保存するため、parser で配列を取り出す
   loader: file("src/content/works.json", {
     parser: (text) => (JSON.parse(text) as { works: Array<Record<string, unknown>> }).works,
   }),
-  schema: z.object({
-    id: z.string().regex(SLUG_PATTERN, "id は英数字ケバブケースのみ"),
-    name: z.string().min(1),
-    description: z.string().min(1),
-    detailUrl: z
-      .string()
-      .regex(/^\/[a-z0-9/-]+\/?$/, "サイト内のパスのみ許可")
-      .optional(),
-    // href に直接展開されるため、javascript: 等のスキームを排除し http(s) のみ許可する
-    url: z
-      .string()
-      .url()
-      .refine((u) => /^https?:\/\//i.test(u), "http(s) の URL のみ許可")
-      .optional(),
-    repo: z
-      .string()
-      .url()
-      .refine((u) => /^https?:\/\//i.test(u), "http(s) の URL のみ許可")
-      .optional(),
-    tech: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
-    showMark: z.boolean().default(true),
-    order: z.number().int().default(0),
-  }),
+  schema: workSchema,
 });
 
 const career = defineCollection({
