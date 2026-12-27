@@ -25,23 +25,24 @@ const articles = sortByPubDateDesc(
     description="設計、実装、試行錯誤。日々の仕事で見つけた知見を、次に使える形で記録しています。"
   />
   <div class="toolbar">
-    <p class="mono">{String(articles.length).padStart(2, "0")} stories</p>
-    <a href="/search/">
-      Search articles <span aria-hidden="true">⌕</span>
-    </a>
+    <p class="mono">{String(articles.length).padStart(2, "0")} stories</p><a href="/search/"
+      >Search articles <span aria-hidden="true">⌕</span></a
+    >
   </div>
   {articles.length === 0 && <p>まだ記事がありません。</p>}
   <div class="list">
-    {articles.map((article) => (
-      <ArticleCard
-        slug={article.id}
-        title={article.data.title}
-        summary={excerpt(article.data, article.body)}
-        pubDate={article.data.pubDate}
-        tags={article.data.tags}
-        readingMinutes={estimateReadingMinutes(article.body)}
-      />
-    ))}
+    {
+      articles.map((article) => (
+        <ArticleCard
+          slug={article.id}
+          title={article.data.title}
+          summary={excerpt(article.data, article.body)}
+          pubDate={article.data.pubDate}
+          tags={article.data.tags}
+          readingMinutes={estimateReadingMinutes(article.body)}
+        />
+      ))
+    }
   </div>
 </BaseLayout>
 

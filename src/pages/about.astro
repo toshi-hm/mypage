@@ -117,10 +117,7 @@ const timelinePeriods = career.map((entry) => ({
     <div class="about-intro-copy">
       <p class="eyebrow">About me</p>
       <h1 id="about-intro-heading">日常を少し便利にする、プロダクトをつくる。</h1>
-      <p class="about-intro-name">
-        <strong>濱 俊也</strong>
-        <span class="mono">Hama Toshiya</span>
-      </p>
+      <p class="about-intro-name"><strong>濱 俊也</strong><span class="mono">Hama Toshiya</span></p>
       <div class="about-intro-description">
         <p>
           メガベンチャーでフロントエンドエンジニアとシステムプランナーを担当しています。要件定義から保守運用まで、一連のBtoCプロダクト開発に取り組んでいます。
@@ -130,131 +127,129 @@ const timelinePeriods = career.map((entry) => ({
         </p>
       </div>
       <nav class="social-links" aria-label="ソーシャルリンク">
-        <ExternalLink href="https://github.com/toshi-hm" label="GitHub">
-          <span class="mono">GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </ExternalLink>
-        <ExternalLink href="https://www.linkedin.com/in/toshiyahama" label="LinkedIn">
-          <span class="mono">LinkedIn</span>
-          <span aria-hidden="true">↗</span>
-        </ExternalLink>
+        <ExternalLink href="https://github.com/toshi-hm" label="GitHub"
+          ><span class="mono">GitHub</span><span aria-hidden="true">↗</span></ExternalLink
+        >
+        <ExternalLink href="https://www.linkedin.com/in/toshiyahama" label="LinkedIn"
+          ><span class="mono">LinkedIn</span><span aria-hidden="true">↗</span></ExternalLink
+        >
       </nav>
     </div>
   </section>
   <div class="profile-grid">
     <section aria-labelledby="skills-heading">
-      <SectionHeading id="skills-heading" index="01" title="Skills" />
-      <SkillList skills={skills} />
+      <SectionHeading id="skills-heading" index="01" title="Skills" /><SkillList skills={skills} />
     </section>
     <aside>
-      <p class="eyebrow">Currently</p>
-      <p>
+      <p class="eyebrow">Currently</p><p>
         TypeScript をベースに、React・Vue.js
         を中心としたフロントエンド開発・設計を中心に行っています。
       </p>
     </aside>
   </div>
-  {career.length > 0 && (
-    <section class="career-section" aria-labelledby="career-heading">
-      <SectionHeading id="career-heading" index="02" title="Career" />
-      <p class="career-lead">
-        理学から人工知能科学へ学びを広げながら、ソフトウェアエンジニアとしてプロダクト開発に取り組んできました。
-      </p>
-      <div class="career-timeline">
-        <div class="timeline-rail" aria-hidden="true">
-          {timelinePeriods.map((period) => (
-            <span
-              class="timeline-period"
-              data-start-date={period.startDate}
-              data-end-date={period.endDate}
-              style={`--period-top: ${period.endPosition}%; --period-height: ${period.startPosition - period.endPosition}%;`}
-            />
-          ))}
-          {timelineEvents.map((eventDate) => (
-            <span
-              class="timeline-event"
-              data-date={eventDate}
-              style={`--event-position: ${timelinePosition(eventDate)}%;`}
-            />
-          ))}
-        </div>
-        <div class="visit-marker">
-          <span class="visit-label mono">SITE VISIT</span>
-          <time class="visit-date mono" datetime={initialVisitDate}>
-            {initialVisitLabel}
-          </time>
-          <small>今日まで続くキャリア</small>
-        </div>
+  {
+    career.length > 0 && (
+      <section class="career-section" aria-labelledby="career-heading">
+        <SectionHeading id="career-heading" index="02" title="Career" />
+        <p class="career-lead">
+          理学から人工知能科学へ学びを広げながら、ソフトウェアエンジニアとしてプロダクト開発に取り組んできました。
+        </p>
+        <div class="career-timeline">
+          <div class="timeline-rail" aria-hidden="true">
+            {timelinePeriods.map((period) => (
+              <span
+                class="timeline-period"
+                data-start-date={period.startDate}
+                data-end-date={period.endDate}
+                style={`--period-top: ${period.endPosition}%; --period-height: ${period.startPosition - period.endPosition}%;`}
+              />
+            ))}
+            {timelineEvents.map((eventDate) => (
+              <span
+                class="timeline-event"
+                data-date={eventDate}
+                style={`--event-position: ${timelinePosition(eventDate)}%;`}
+              />
+            ))}
+          </div>
+          <div class="visit-marker">
+            <span class="visit-label mono">SITE VISIT</span>
+            <time class="visit-date mono" datetime={initialVisitDate}>
+              {initialVisitLabel}
+            </time>
+            <small>今日まで続くキャリア</small>
+          </div>
 
-        <div class="timeline-row parallel-row">
-          {parallelEducation.length > 0 && (
-            <div class="timeline-entry education-entry">
-              <p class="lane-label">
-                <span aria-hidden="true">02</span> Education
-              </p>
-              <div class="career-stack">
-                {parallelEducation.map((entry) => (
-                  <CareerItem
-                    role={entry.data.role}
-                    organization={entry.data.organization}
-                    track={entry.data.track}
-                    startDate={entry.data.startDate}
-                    endDate={entry.data.endDate}
-                    description={entry.data.description}
-                    highlights={entry.data.highlights}
-                  />
-                ))}
+          <div class="timeline-row parallel-row">
+            {parallelEducation.length > 0 && (
+              <div class="timeline-entry education-entry">
+                <p class="lane-label">
+                  <span aria-hidden="true">02</span> Education
+                </p>
+                <div class="career-stack">
+                  {parallelEducation.map((entry) => (
+                    <CareerItem
+                      role={entry.data.role}
+                      organization={entry.data.organization}
+                      track={entry.data.track}
+                      startDate={entry.data.startDate}
+                      endDate={entry.data.endDate}
+                      description={entry.data.description}
+                      highlights={entry.data.highlights}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-          {work.length > 0 && (
-            <div class="timeline-entry work-entry">
-              <p class="lane-label">
-                <span aria-hidden="true">01</span> Job
-              </p>
-              <div class="career-stack">
-                {work.map((entry) => (
-                  <CareerItem
-                    role={entry.data.role}
-                    organization={entry.data.organization}
-                    track={entry.data.track}
-                    startDate={entry.data.startDate}
-                    endDate={entry.data.endDate}
-                    description={entry.data.description}
-                    highlights={entry.data.highlights}
-                  />
-                ))}
+            )}
+            {work.length > 0 && (
+              <div class="timeline-entry work-entry">
+                <p class="lane-label">
+                  <span aria-hidden="true">01</span> Job
+                </p>
+                <div class="career-stack">
+                  {work.map((entry) => (
+                    <CareerItem
+                      role={entry.data.role}
+                      organization={entry.data.organization}
+                      track={entry.data.track}
+                      startDate={entry.data.startDate}
+                      endDate={entry.data.endDate}
+                      description={entry.data.description}
+                      highlights={entry.data.highlights}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-          {parallelStartDate && (
-            <div class="parallel-marker" role="note">
-              <span class="mono">{formatMonthLabel(parallelStartDate)}</span>
-              <strong>複数のキャリアを並行して開始</strong>
-              <small>Education × Job</small>
-            </div>
-          )}
-          {previousEducation.length > 0 && (
-            <div class="timeline-entry education-previous-entry">
-              <div class="career-stack">
-                {previousEducation.map((entry) => (
-                  <CareerItem
-                    role={entry.data.role}
-                    organization={entry.data.organization}
-                    track={entry.data.track}
-                    startDate={entry.data.startDate}
-                    endDate={entry.data.endDate}
-                    description={entry.data.description}
-                    highlights={entry.data.highlights}
-                  />
-                ))}
+            )}
+            {parallelStartDate && (
+              <div class="parallel-marker" role="note">
+                <span class="mono">{formatMonthLabel(parallelStartDate)}</span>
+                <strong>複数のキャリアを並行して開始</strong>
+                <small>Education × Job</small>
               </div>
-            </div>
-          )}
+            )}
+            {previousEducation.length > 0 && (
+              <div class="timeline-entry education-previous-entry">
+                <div class="career-stack">
+                  {previousEducation.map((entry) => (
+                    <CareerItem
+                      role={entry.data.role}
+                      organization={entry.data.organization}
+                      track={entry.data.track}
+                      startDate={entry.data.startDate}
+                      endDate={entry.data.endDate}
+                      description={entry.data.description}
+                      highlights={entry.data.highlights}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
-  )}
+      </section>
+    )
+  }
 </BaseLayout>
 
 <script>

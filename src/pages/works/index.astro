@@ -19,17 +19,19 @@ const works = sortWorks(await getCollection("works"));
   />
   {works.length === 0 && <p>まだ制作物がありません。</p>}
   <div class="list">
-    {works.map((work) => (
-      <WorkCard
-        name={work.data.name}
-        description={work.data.description}
-        detailUrl={work.data.detailUrl}
-        url={work.data.url}
-        repo={work.data.repo}
-        tech={work.data.tech}
-        showMark={work.data.showMark}
-      />
-    ))}
+    {
+      works.map((work) => (
+        <WorkCard
+          name={work.data.name}
+          description={work.data.description}
+          detailUrl={work.data.detailUrl}
+          url={work.data.url}
+          repo={work.data.repo}
+          tech={work.data.tech}
+          showMark={work.data.showMark}
+        />
+      ))
+    }
   </div>
 </BaseLayout>
 

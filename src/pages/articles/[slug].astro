@@ -72,11 +72,13 @@ const jsonLd = buildBlogPostingLd({
       <p class="meta">
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
         <span>約{estimateReadingMinutes(article.body)}分で読めます</span>
-        {updatedDate && (
-          <span>
-            (更新: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>)
-          </span>
-        )}
+        {
+          updatedDate && (
+            <span>
+              (更新: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>)
+            </span>
+          )
+        }
       </p>
       <div class="article-tags">
         <TagList tags={tags} />
@@ -87,34 +89,40 @@ const jsonLd = buildBlogPostingLd({
     </div>
     <footer>
       <nav class="adjacent" aria-label="前後の記事">
-        {newer && (
-          <a class="newer" href={`/articles/${newer.slug}/`}>
-            ← {newer.title}
-          </a>
-        )}
-        {older && (
-          <a class="older" href={`/articles/${older.slug}/`}>
-            {older.title} →
-          </a>
-        )}
+        {
+          newer && (
+            <a class="newer" href={`/articles/${newer.slug}/`}>
+              ← {newer.title}
+            </a>
+          )
+        }
+        {
+          older && (
+            <a class="older" href={`/articles/${older.slug}/`}>
+              {older.title} →
+            </a>
+          )
+        }
       </nav>
-      {related.length > 0 && (
-        <section class="related">
-          <SectionHeading index="More" title="Related Articles" />
-          <div class="related-grid">
-            {related.map((item) => (
-              <ArticleCard
-                slug={item.slug}
-                title={item.title}
-                summary={item.summary}
-                pubDate={item.pubDate}
-                tags={item.tags}
-                readingMinutes={item.readingMinutes}
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      {
+        related.length > 0 && (
+          <section class="related">
+            <SectionHeading index="More" title="Related Articles" />
+            <div class="related-grid">
+              {related.map((item) => (
+                <ArticleCard
+                  slug={item.slug}
+                  title={item.title}
+                  summary={item.summary}
+                  pubDate={item.pubDate}
+                  tags={item.tags}
+                  readingMinutes={item.readingMinutes}
+                />
+              ))}
+            </div>
+          </section>
+        )
+      }
       <a href="/articles/">記事一覧へ</a>
     </footer>
   </article>
