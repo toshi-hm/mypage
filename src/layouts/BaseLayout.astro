@@ -54,27 +54,21 @@ const ogImageURL = new URL(ogImage ?? "/images/profile.webp", siteURL);
     <meta name="twitter:description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="twitter:image" content={ogImageURL.href} />
-    {
-      ogType === "article" && publishedTime && (
-        <meta property="article:published_time" content={publishedTime.toISOString()} />
-      )
-    }
-    {
-      ogType === "article" && modifiedTime && (
-        <meta property="article:modified_time" content={modifiedTime.toISOString()} />
-      )
-    }
+    {ogType === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
+    {ogType === "article" && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+    )}
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{pageTitle}</title>
-    {
-      jsonLd && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
-        />
-      )
-    }
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+      />
+    )}
     <script is:inline>
       // FOUC 防止のため、テーマを描画前に適用する
       const stored = localStorage.getItem("theme");
@@ -85,7 +79,9 @@ const ogImageURL = new URL(ogImage ?? "/images/profile.webp", siteURL);
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">本文へスキップ</a>
+    <a class="skip-link" href="#main">
+      本文へスキップ
+    </a>
     <SiteHeader />
     <main id="main">
       <slot />

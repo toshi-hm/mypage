@@ -32,19 +32,19 @@ const { articles } = Astro.props;
     description="このテーマに関連する記事をまとめています。"
   />
   <div class="list">
-    {
-      articles.map((article) => (
-        <ArticleCard
-          slug={article.id}
-          title={article.data.title}
-          summary={excerpt(article.data, article.body)}
-          pubDate={article.data.pubDate}
-          tags={article.data.tags}
-        />
-      ))
-    }
+    {articles.map((article) => (
+      <ArticleCard
+        slug={article.id}
+        title={article.data.title}
+        summary={excerpt(article.data, article.body)}
+        pubDate={article.data.pubDate}
+        tags={article.data.tags}
+      />
+    ))}
   </div>
-  <p class="back"><a href="/tags/">← タグ一覧へ</a></p>
+  <p class="back">
+    <a href="/tags/">← タグ一覧へ</a>
+  </p>
 </BaseLayout>
 
 <style>

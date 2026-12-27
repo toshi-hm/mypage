@@ -10,15 +10,16 @@ const { index, title, id, href, linkLabel = "View all" } = Astro.props;
 ---
 
 <div class="heading">
-  <h2 id={id}><span>{index}</span>{title}</h2>
-  {
-    href && (
-      <a href={href}>
-        {linkLabel}
-        <span aria-hidden="true"> ↗</span>
-      </a>
-    )
-  }
+  <h2 id={id}>
+    <span>{index}</span>
+    {title}
+  </h2>
+  {href && (
+    <a href={href}>
+      {linkLabel}
+      <span aria-hidden="true"> ↗</span>
+    </a>
+  )}
 </div>
 
 <style>
