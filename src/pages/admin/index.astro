@@ -6,7 +6,8 @@ const adminDescription = "mypageのコンテンツ管理画面";
 const adminUrl = new URL("/admin/", SITE_URL);
 const adminImageUrl = new URL("/images/profile.webp", SITE_URL);
 
-// Sveltia CMS 管理画面。@sveltia/cms を Vite でバンドルして同梱する(外部 CDN 非依存)。
+// Sveltia CMS 管理画面。@sveltia/cms と補助アセットを Vite でバンドルして同梱する。
+// YAMLリンクにはtypeを明示し、Viteのmodule scriptでは自動初期化されないためinitを呼ぶ。
 // ローカルでは「Work with Local Repository」でプロキシ不要で編集できる。
 // 本番で GitHub ログインを使うには OAuth プロキシが必要(docs/design-articles.md 参照)。
 ---
@@ -28,13 +29,15 @@ const adminImageUrl = new URL("/images/profile.webp", SITE_URL);
     <meta property="og:image" content={adminImageUrl.href} />
     <meta property="og:image:alt" content="Hama Toshiyaのプロフィール写真" />
     <link rel="canonical" href={adminUrl} />
-    <link rel="cms-config-url" href="/admin/config.yml" />
+    <link rel="cms-config-url" type="application/yaml" href="/admin/config.yml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{adminTitle}</title>
   </head>
   <body>
     <script>
-      import "@sveltia/cms";
+      import { init } from "@sveltia/cms";
+
+      init();
     </script>
   </body>
 </html>
