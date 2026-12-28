@@ -33,8 +33,18 @@ test("LINE Seed JPをセルフホストしてサイト全体の標準フォン�
   const stylesheet = await readFile(resolve("src/styles/global.css"), "utf8");
 
   expect(result).not.toContain("fonts.googleapis.com");
-  expect(stylesheet).toContain('@import "@fontsource/line-seed-jp/japanese-400.css"');
-  expect(stylesheet).toContain('@import "@fontsource/line-seed-jp/latin-400.css"');
+  const faces = [...stylesheet.matchAll(/@font-face\s*\{([^}]+)\}/g)].map((match) => match[1]);
+  expect(faces).toHaveLength(2);
+  expect(faces[0]).toContain(
+    "@fontsource/line-seed-jp/files/line-seed-jp-japanese-400-normal.woff2",
+  );
+  expect(faces[1]).toContain("@fontsource/line-seed-jp/files/line-seed-jp-latin-400-normal.woff2");
+  for (const face of faces) {
+    expect(face).toContain('font-family: "LINE Seed JP"');
+    expect(face).toContain("font-display: swap");
+    expect(face).toContain("font-weight: 400");
+    expect(face).not.toContain("unicode-range");
+  }
 });
 
 test("全ページ共通のSEOメタデータを出力する", async () => {
