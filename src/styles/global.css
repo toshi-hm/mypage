@@ -1,5 +1,20 @@
-@import "@fontsource/line-seed-jp/japanese-400.css";
-@import "@fontsource/line-seed-jp/latin-400.css";
+/* Fontsource v6 の列挙された unicode-range は日本語 CSS が約 40 KB になる。
+   旧版と同じ cmap によるフォールバックで、欧文を後に定義する優先順位も維持する。 */
+@font-face {
+  font-family: "LINE Seed JP";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/line-seed-jp/files/line-seed-jp-japanese-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "LINE Seed JP";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/line-seed-jp/files/line-seed-jp-latin-400-normal.woff2") format("woff2");
+}
 
 /* Bright Studio design system
    Atomic components consume these shared tokens; pages only compose them. */
