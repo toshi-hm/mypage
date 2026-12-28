@@ -20,19 +20,17 @@ const tags = collectTags(
   />
   {tags.length === 0 && <p>まだタグがありません。</p>}
   <ul class="tag-list">
-    {
-      tags.map(({ tag, count }, index) => (
-        <li>
-          <a href={`/tags/${tag}/`}>
-            <>
-              <span class="mono">{String(index + 1).padStart(2, "0")}</span>
-              <strong>#{tag}</strong>
-              <small>{count} articles</small>
-            </>
-          </a>
-        </li>
-      ))
-    }
+    {tags.map(({ tag, count }, index) => (
+      <li>
+        <a href={`/tags/${tag}/`}>
+          <>
+            <span class="mono">{String(index + 1).padStart(2, "0")}</span>
+            <strong>#{tag}</strong>
+            <small>{count} articles</small>
+          </>
+        </a>
+      </li>
+    ))}
   </ul>
 </BaseLayout>
 

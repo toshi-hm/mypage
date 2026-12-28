@@ -22,17 +22,15 @@ const getFallback = (name: string, fallback?: string) =>
 ---
 
 <ul class="skills">
-  {
-    skills.map((skill) => (
-      <li class={skill.featured ? "featured" : undefined}>
-        <span class="skill-icon" aria-hidden="true">
-          <span class="skill-fallback">{getFallback(skill.name, skill.fallback)}</span>
-          <img data-skill-icon src={skill.iconUrl} alt="" width="24" height="24" loading="lazy" />
-        </span>
-        <span class="skill-name">{skill.name}</span>
-      </li>
-    ))
-  }
+  {skills.map((skill) => (
+    <li class={skill.featured ? "featured" : undefined}>
+      <span class="skill-icon" aria-hidden="true">
+        <span class="skill-fallback">{getFallback(skill.name, skill.fallback)}</span>
+        <img data-skill-icon src={skill.iconUrl} alt="" width="24" height="24" loading="lazy" />
+      </span>
+      <span class="skill-name">{skill.name}</span>
+    </li>
+  ))}
 </ul>
 
 <script>

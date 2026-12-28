@@ -35,56 +35,52 @@ const jsonLd = buildWebSiteLd({
 >
   <HomeHero />
   <HomeProfile />
-  {
-    latestArticles.length > 0 && (
-      <section aria-labelledby="latest-articles">
-        <SectionHeading
-          id="latest-articles"
-          index="01"
-          title="Latest Articles"
-          href="/articles/"
-          linkLabel="All articles"
-        />
-        <div class="article-grid">
-          {latestArticles.map((article) => (
-            <ArticleCard
-              slug={article.id}
-              title={article.data.title}
-              summary={excerpt(article.data, article.body)}
-              pubDate={article.data.pubDate}
-              tags={article.data.tags}
-              readingMinutes={estimateReadingMinutes(article.body)}
-            />
-          ))}
-        </div>
-      </section>
-    )
-  }
-  {
-    featuredWorks.length > 0 && (
-      <section aria-labelledby="featured-works">
-        <SectionHeading
-          id="featured-works"
-          index="02"
-          title="Featured Works"
-          href="/works/"
-          linkLabel="All works"
-        />
-        <div class="work-grid">
-          {featuredWorks.map((work) => (
-            <WorkCard
-              name={work.data.name}
-              description={work.data.description}
-              detailUrl={work.data.detailUrl}
-              url={work.data.url}
-              repo={work.data.repo}
-              tech={work.data.tech}
-            />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {latestArticles.length > 0 && (
+    <section aria-labelledby="latest-articles">
+      <SectionHeading
+        id="latest-articles"
+        index="01"
+        title="Latest Articles"
+        href="/articles/"
+        linkLabel="All articles"
+      />
+      <div class="article-grid">
+        {latestArticles.map((article) => (
+          <ArticleCard
+            slug={article.id}
+            title={article.data.title}
+            summary={excerpt(article.data, article.body)}
+            pubDate={article.data.pubDate}
+            tags={article.data.tags}
+            readingMinutes={estimateReadingMinutes(article.body)}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+  {featuredWorks.length > 0 && (
+    <section aria-labelledby="featured-works">
+      <SectionHeading
+        id="featured-works"
+        index="02"
+        title="Featured Works"
+        href="/works/"
+        linkLabel="All works"
+      />
+      <div class="work-grid">
+        {featuredWorks.map((work) => (
+          <WorkCard
+            name={work.data.name}
+            description={work.data.description}
+            detailUrl={work.data.detailUrl}
+            url={work.data.url}
+            repo={work.data.repo}
+            tech={work.data.tech}
+          />
+        ))}
+      </div>
+    </section>
+  )}
   <section aria-labelledby="more-links">
     <SectionHeading id="more-links" index="03" title="Keep Exploring" />
     <div class="link-grid">

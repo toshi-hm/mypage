@@ -5,17 +5,15 @@ interface Props {
 const { tags } = Astro.props;
 ---
 
-{
-  tags.length > 0 && (
-    <ul class="tags">
-      {tags.map((tag) => (
-        <li>
-          <a href={`/tags/${tag}/`}>#{tag}</a>
-        </li>
-      ))}
-    </ul>
-  )
-}
+{tags.length > 0 && (
+  <ul class="tags">
+    {tags.map((tag) => (
+      <li>
+        <a href={`/tags/${tag}/`}>#{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}
 
 <style>
   .tags {
