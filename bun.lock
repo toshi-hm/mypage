@@ -8,7 +8,7 @@
         "@astrojs/react": "^7.1.11",
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
-        "@fontsource/line-seed-jp": "5.3.1",
+        "@fontsource/line-seed-jp": "^6.0.1",
         "@sveltia/cms": "^0.205.4",
         "astro": "^7.5.3",
         "astro-pagefind": "^2.0.1",
@@ -248,7 +248,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fontsource/line-seed-jp": ["@fontsource/line-seed-jp@5.3.1", "", {}, "sha512-RMlfYZaXyB0WCMruwGtHAexGncfC0lZ9JLdh3nYz2QA1vrCZlIkTa1KSg1jxqNRSBxnVQveT6/7c/C5v/SlgKQ=="],
+    "@fontsource/line-seed-jp": ["@fontsource/line-seed-jp@6.0.1", "", {}, "sha512-ke3NpcmasAFKhOM0oo1Ghj4BbGUi9x6gaweNBRf03y3rWJXwregWeJJ8AZZ3nJSleXPpzqdS6dhZwdT/zMS/2Q=="],
 
     "@formatjs/fast-memoize": ["@formatjs/fast-memoize@3.1.8", "", {}, "sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA=="],
 
