@@ -16,39 +16,32 @@ const { name, description, detailUrl, url, repo, tech = [], showMark = true } = 
   {detailUrl && <a class="card-link" href={detailUrl} aria-label={`${name}の詳細ページ`} />}
   <p class="label mono">Selected work</p>
   <div class="head">
-    <h2>{name}</h2>{
-      showMark && (
-        <span class="mark" aria-hidden="true">
-          ↗
-        </span>
-      )
-    }
+    <h2>{name}</h2>
+    {showMark && (
+      <span class="mark" aria-hidden="true">
+        ↗
+      </span>
+    )}
   </div>
   <p class="description">{description}</p>
-  {
-    tech.length > 0 && (
-      <ul class="tech">
-        {tech.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    )
-  }
+  {tech.length > 0 && (
+    <ul class="tech">
+      {tech.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  )}
   <div class="links">
-    {
-      url && (
-        <ExternalLink href={url} label="Visit site">
-          Visit site <span aria-hidden="true">↗</span>
-        </ExternalLink>
-      )
-    }
-    {
-      repo && (
-        <ExternalLink href={repo} label="Repository">
-          Repository <span aria-hidden="true">↗</span>
-        </ExternalLink>
-      )
-    }
+    {url && (
+      <ExternalLink href={url} label="Visit site">
+        Visit site <span aria-hidden="true">↗</span>
+      </ExternalLink>
+    )}
+    {repo && (
+      <ExternalLink href={repo} label="Repository">
+        Repository <span aria-hidden="true">↗</span>
+      </ExternalLink>
+    )}
   </div>
 </article>
 

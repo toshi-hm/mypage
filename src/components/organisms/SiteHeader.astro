@@ -13,21 +13,22 @@ const isCurrent = (href: string) =>
 
 <header class="site-header">
   <nav aria-label="メインナビゲーション">
-    <a class="brand" href="/" aria-label="Hama Toshiya ホーム"
-      ><img class="brand-mark" src="/favicon.svg" width="41" height="41" alt="" /><span
-        >Hama<br />Toshiya</span
-      ></a
-    >
+    <a class="brand" href="/" aria-label="Hama Toshiya ホーム">
+      <img class="brand-mark" src="/favicon.svg" width="41" height="41" alt="" />
+      <span>
+        Hama
+        <br />
+        Toshiya
+      </span>
+    </a>
     <ul>
-      {
-        navItems.map((item) => (
-          <li class={item.href === "/" ? "home-item" : undefined}>
-            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
+      {navItems.map((item) => (
+        <li class={item.href === "/" ? "home-item" : undefined}>
+          <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
     </ul>
     <ThemeToggle client:load />
   </nav>
