@@ -8,6 +8,11 @@ backend:
 media_folder: public/images/articles
 public_folder: /images/articles
 
+# 従来どおり外部検索に記事内容を送らない。
+editor:
+  assistant:
+    web_search: false
+
 slug:
   encoding: ascii
   clean_accents: true
