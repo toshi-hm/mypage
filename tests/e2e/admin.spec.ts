@@ -66,3 +66,27 @@ test("CMSの仮想リポジトリで記事を保存して再読込・編集で�
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByRole("row", { name: /CMS test updated/ })).toBeVisible();
 });
+
+test("CMSのサインアウトが同一オリジンの別タブにも反映される", async ({ page, baseURL }) => {
+  const config = await readFile("public/admin/config.yml", "utf8");
+  const backend = /^backend:\s*\n  name: github\s*\n  repo: [^\n]+\n  branch: main\s*$/m;
+  expect(config).toMatch(backend);
+  const localConfig = config.replace(backend, "backend:\n  name: test-repo");
+  await isolateAdmin(page, baseURL!, localConfig);
+  await page.goto("/admin/");
+  await page.getByRole("button", { name: "Work with Test Repository" }).click();
+  const account = page.getByRole("button", { name: "Show Account Menu" });
+  await expect(account).toBeVisible();
+
+  const secondTab = await page.context().newPage();
+  await isolateAdmin(secondTab, baseURL!, localConfig);
+  await secondTab.goto("/admin/");
+  await expect(secondTab.getByRole("button", { name: "Show Account Menu" })).toBeVisible();
+
+  await account.click();
+  await page.getByRole("menuitem", { name: "Sign Out" }).click();
+  await expect(page.getByRole("button", { name: "Work with Test Repository" })).toBeVisible();
+  await expect(secondTab.getByRole("button", { name: "Work with Test Repository" })).toBeVisible();
+  await expect(secondTab.getByRole("button", { name: "Show Account Menu" })).not.toBeVisible();
+  await secondTab.close();
+});
