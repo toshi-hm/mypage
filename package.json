@@ -29,12 +29,12 @@
     "check": "bun run lint && bun run lint:styles && bun run format:check && bun run lint:md && bun run typecheck && bun run test && bun run build"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.11",
+    "@astrojs/react": "^7.1.13",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/line-seed-jp": "^6.0.2",
-    "@sveltia/cms": "^5.28.0",
-    "astro": "^7.5.5",
+    "@sveltia/cms": "^5.28.1",
+    "astro": "^7.5.8",
     "astro-pagefind": "^2.0.1",
     "pagefind": "^1.6.0",
     "react": "^19.3.1",

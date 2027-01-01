@@ -90,3 +90,40 @@ test("CMSのサインアウトが同一オリジンの別タブにも反映さ�
   await expect(secondTab.getByRole("button", { name: "Show Account Menu" })).not.toBeVisible();
   await secondTab.close();
 });
+
+async function openIsolatedTestRepository(page: Page, baseURL: string) {
+  const config = await readFile("public/admin/config.yml", "utf8");
+  const backend = /^backend:\s*\n  name: github\s*\n  repo: [^\n]+\n  branch: main\s*$/m;
+  expect(config).toMatch(backend);
+  await isolateAdmin(page, baseURL, config.replace(backend, "backend:\n  name: test-repo"));
+  await page.goto("/admin/");
+  await page.getByRole("button", { name: "Work with Test Repository" }).click();
+  await expect(page.getByRole("button", { name: "Show Account Menu" })).toBeVisible();
+}
+
+test("CMSのMathMLプレビューは表示を維持しリンク属性を除去する", async ({ page, baseURL }) => {
+  await openIsolatedTestRepository(page, baseURL!);
+  await page.getByRole("treeitem", { name: /Articles/ }).click();
+  await page.getByRole("button", { name: "Create New Entry" }).first().click();
+  const body = page.getByRole("group", { name: /本文.*Field/ }).getByRole("textbox");
+  await expect(body).toBeVisible();
+  await page.getByRole("button", { name: "Edit in Markdown" }).click();
+  await body.fill('<math href="/works/"><mtext>Local MathML preview fixture</mtext></math>');
+  const preview = page.getByRole("document", { name: "Content Preview" });
+  await expect(preview.getByText("Local MathML preview fixture")).toBeVisible();
+  await expect(preview.locator("math")).toHaveCount(1);
+  await expect(preview.locator("math")).not.toHaveAttribute("href");
+});
+
+test("CMSの記事URLの初期値にあるテンプレート風文字列を無害なテキストにする", async ({
+  page,
+  baseURL,
+}) => {
+  await openIsolatedTestRepository(page, baseURL!);
+  const fixture = "{{ harmless_fixture }}";
+  await page.goto(`/admin/#/collections/articles/new?body=${encodeURIComponent(fixture)}`);
+  const body = page.getByRole("group", { name: /本文.*Field/ }).getByRole("textbox");
+  await expect(body).toBeVisible();
+  await page.getByRole("button", { name: "Edit in Markdown" }).click();
+  await expect(body).toHaveValue("&#123;{ harmless_fixture }}");
+});
