@@ -98,7 +98,7 @@ async function openIsolatedTestRepository(page: Page, baseURL: string) {
   await isolateAdmin(page, baseURL, config.replace(backend, "backend:\n  name: test-repo"));
   await page.goto("/admin/");
   await page.getByRole("button", { name: "Work with Test Repository" }).click();
-  await expect(page.getByRole("button", { name: "Show Account Menu" })).toBeVisible();
+  await expect(page.getByRole("treeitem", { name: /Articles/ })).toBeVisible();
 }
 
 test("CMSのMathMLプレビューは表示を維持しリンク属性を除去する", async ({ page, baseURL }) => {
@@ -126,4 +126,20 @@ test("CMSの記事URLの初期値にあるテンプレート風文字列を無�
   await expect(body).toBeVisible();
   await page.getByRole("button", { name: "Edit in Markdown" }).click();
   await expect(body).toHaveValue("&#123;{ harmless_fixture }}");
+});
+
+test("CMSの小さい画面でも記事の保存と再読込ができる", async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openIsolatedTestRepository(page, baseURL!);
+  await page.getByRole("treeitem", { name: /Articles/ }).click();
+  await page.getByRole("button", { name: "Create New Entry" }).first().click();
+  await page.getByRole("textbox", { name: "タイトル" }).pressSequentially("Mobile CMS test");
+  await page.getByRole("textbox", { name: "公開日" }).fill("2027-01-02");
+  const body = page.getByRole("group", { name: /本文.*Field/ }).getByRole("textbox");
+  await body.fill("Mobile virtual repository body.");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  const entry = page.getByText(/Mobile CMS test/).first();
+  await expect(entry).toBeVisible();
+  await page.reload();
+  await expect(entry).toBeVisible();
 });
