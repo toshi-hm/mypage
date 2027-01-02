@@ -143,3 +143,109 @@ test("CMSの小さい画面でも記事の保存と再読込ができる", async
   await page.reload();
   await expect(entry).toBeVisible();
 });
+
+// CMS のテスト用 OPFS に合成 JSON を配置し、実際の編集・保存形式を確認する。
+async function seedVirtualJson(page: Page, filename: string, payload: unknown) {
+  await page.evaluate(
+    async ({ name, data }) => {
+      const root = await navigator.storage.getDirectory();
+      const repository = await root.getDirectoryHandle("sveltia-cms-test", { create: true });
+      const src = await repository.getDirectoryHandle("src", { create: true });
+      const directory = await src.getDirectoryHandle("content", { create: true });
+      const file = await directory.getFileHandle(name, { create: true });
+      const writable = await file.createWritable();
+      await writable.write(JSON.stringify(data));
+      await writable.close();
+    },
+    { name: filename, data: payload },
+  );
+}
+
+async function readVirtualJson(page: Page, filename: string) {
+  return page.evaluate(async (name) => {
+    const root = await navigator.storage.getDirectory();
+    const repository = await root.getDirectoryHandle("sveltia-cms-test");
+    const src = await repository.getDirectoryHandle("src");
+    const directory = await src.getDirectoryHandle("content");
+    const file = await (await directory.getFileHandle(name)).getFile();
+    return JSON.parse(await file.text()) as unknown;
+  }, filename);
+}
+
+test("CMSのWorks編集で未入力URLと既存の表示設定を維持する", async ({ page, baseURL }) => {
+  await openIsolatedTestRepository(page, baseURL!);
+  await seedVirtualJson(page, "works.json", {
+    works: [
+      {
+        id: "synthetic-work",
+        name: "Synthetic fixture",
+        description: "Fixture description",
+        showMark: false,
+        featured: true,
+        order: 1,
+      },
+    ],
+  });
+  await page.reload();
+  await page.getByRole("treeitem", { name: /Works/ }).click();
+  const row = page.getByRole("row", { name: /Works 一覧/ });
+  await row.dblclick();
+  await page.getByRole("textbox", { name: "名称" }).fill("Updated fixture");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(row).toBeVisible();
+  const saved = await readVirtualJson(page, "works.json");
+  expect(saved).toMatchObject({
+    works: [
+      {
+        id: "synthetic-work",
+        name: "Updated fixture",
+        description: "Fixture description",
+        showMark: false,
+        featured: true,
+        order: 1,
+      },
+    ],
+  });
+  const [entry] = (saved as { works: Array<Record<string, unknown>> }).works;
+  for (const key of ["detailUrl", "url", "repo"]) expect([undefined, ""]).toContain(entry[key]);
+});
+
+test("CMSのCareer編集で未入力の終了年月を維持する", async ({ page, baseURL }) => {
+  await openIsolatedTestRepository(page, baseURL!);
+  await seedVirtualJson(page, "career.json", {
+    career: [
+      {
+        id: "synthetic-career",
+        role: "Synthetic fixture",
+        organization: "Fixture org",
+        track: "work",
+        startDate: "2026-01",
+        description: "Description",
+        order: 1,
+      },
+    ],
+  });
+  await page.reload();
+  await page.getByRole("treeitem", { name: /Career/ }).click();
+  const row = page.getByRole("row", { name: /経歴一覧/ });
+  await row.dblclick();
+  await page.getByRole("textbox", { name: "役割・肩書き" }).fill("Updated fixture");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(row).toBeVisible();
+  const saved = await readVirtualJson(page, "career.json");
+  expect(saved).toMatchObject({
+    career: [
+      {
+        id: "synthetic-career",
+        role: "Updated fixture",
+        organization: "Fixture org",
+        track: "work",
+        startDate: "2026-01",
+        description: "Description",
+        order: 1,
+      },
+    ],
+  });
+  const [entry] = (saved as { career: Array<Record<string, unknown>> }).career;
+  expect([undefined, ""]).toContain(entry.endDate);
+});
